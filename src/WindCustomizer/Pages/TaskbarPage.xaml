@@ -1,0 +1,64 @@
+<UserControl x:Class="WindCustomizer.Pages.TaskbarPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <StackPanel>
+        <TextBlock Text="Панель задач" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="Расположение значков и лишние кнопки. Если изменение не появилось сразу — перезапустите Проводник на главной странице." Style="{StaticResource PageSubtitle}" />
+
+        <ui:CardControl Icon="{ui:SymbolIcon AlignCenterHorizontal24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Значки по центру" />
+                    <TextBlock Text="Выключите, чтобы кнопка «Пуск» и значки были слева, как в Windows 10" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="Centered" Click="OnCentered" />
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon Search24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Поиск" />
+                    <TextBlock Text="Как показывать поиск на панели задач" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ComboBox x:Name="SearchMode" Width="200" SelectionChanged="OnSearchMode">
+                <ComboBoxItem Content="Скрыть" />
+                <ComboBoxItem Content="Только значок" />
+                <ComboBoxItem Content="Поле поиска" />
+                <ComboBoxItem Content="Значок с надписью" />
+            </ComboBox>
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon Desktop24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Кнопка «Представление задач»" />
+                    <TextBlock Text="Виртуальные рабочие столы и все открытые окна" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="TaskView" Click="OnTaskView" />
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon WeatherPartlyCloudyDay24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Виджеты" />
+                    <TextBlock Text="Погода и новости слева на панели задач" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="Widgets" Click="OnWidgets" />
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon EyeOff24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Автоматически скрывать панель задач" />
+                    <TextBlock Text="Панель появляется, когда подводите мышь к краю экрана" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="AutoHide" Click="OnAutoHide" />
+        </ui:CardControl>
+    </StackPanel>
+</UserControl>

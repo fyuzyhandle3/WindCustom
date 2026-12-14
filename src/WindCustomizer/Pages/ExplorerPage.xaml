@@ -1,0 +1,49 @@
+<UserControl x:Class="WindCustomizer.Pages.ExplorerPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+    <StackPanel>
+        <TextBlock Text="Проводник" Style="{StaticResource PageTitle}" />
+        <TextBlock Text="Контекстное меню, файлы и папки." Style="{StaticResource PageSubtitle}" />
+
+        <ui:CardControl Icon="{ui:SymbolIcon TextBulletListLtr24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Классическое контекстное меню" />
+                    <TextBlock Text="Полное меню по правому клику сразу, без «Показать дополнительные параметры». Применится после перезапуска Проводника." Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="ClassicMenu" Click="OnClassicMenu" />
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon Document24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Показывать расширения файлов" />
+                    <TextBlock Text="«фото.jpg» вместо «фото» — видно, что это за файл" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="ShowExtensions" Click="OnShowExtensions" />
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon Eye24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Показывать скрытые файлы и папки" />
+                    <TextBlock Text="Например, AppData" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="ShowHidden" Click="OnShowHidden" />
+        </ui:CardControl>
+
+        <ui:CardControl Icon="{ui:SymbolIcon Laptop24}">
+            <ui:CardControl.Header>
+                <StackPanel>
+                    <TextBlock Text="Открывать Проводник на «Этот компьютер»" />
+                    <TextBlock Text="Вместо «Главной» с недавними файлами" Style="{StaticResource Hint}" />
+                </StackPanel>
+            </ui:CardControl.Header>
+            <ui:ToggleSwitch x:Name="OpenThisPc" Click="OnOpenThisPc" />
+        </ui:CardControl>
+    </StackPanel>
+</UserControl>
