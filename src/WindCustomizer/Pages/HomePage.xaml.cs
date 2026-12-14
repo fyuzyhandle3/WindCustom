@@ -48,7 +48,7 @@ public partial class HomePage : UserControl, IRefreshable
     private void OnAutostart(object sender, RoutedEventArgs e) =>
         Ui.Toggle(sender, on =>
             {
-                AutostartService.Enabled = on;
+                AutostartService.SetByUser(on);
                 if (on) App.SaveLastLook(); // чтобы было что вернуть, даже если приложение не закрывали
             },
             "Буду запускаться вместе с Windows и возвращать ваш вид.", "Автозапуск выключен.");

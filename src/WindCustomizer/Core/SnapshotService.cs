@@ -183,9 +183,6 @@ internal static class SnapshotService
         if (changed) File.WriteAllText(OriginalPath, JsonSerializer.Serialize(original, Json));
     }
 
-    /// <summary>Приложение ещё ни разу не запускалось на этом компьютере (по-настоящему, не из песочницы).</summary>
-    public static bool IsFirstRun => !File.Exists(OriginalPath);
-
     private static string LastLookPath => Path.Combine(DataDir, "last.json");
 
     /// <summary>Вид Windows на момент закрытия приложения — его вернёт автозапуск после перезагрузки.</summary>

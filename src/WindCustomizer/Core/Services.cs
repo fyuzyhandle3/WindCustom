@@ -360,4 +360,26 @@ internal static class AutostartService
             key?.DeleteValue(Name, throwOnMissingValue: false);
         }
     }
+
+    /// <summary>Метка «выключил сам» — после неё автозапуск по умолчанию больше не включаем.</summary>
+    private static string OffMarker => Path.Combine(SnapshotService.DataDir, "autostart-off");
+
+    /// <summary>По умолчанию автозапуск включён. Заодно переписывает путь, если exe переместили.</summary>
+    public static void EnsureDefault()
+    {
+        if (!File.Exists(OffMarker)) Enabled = true;
+    }
+
+    /// <summary>Переключатель на главной: выбор пользователя запоминаем.</summary>
+    public static void SetByUser(bool on)
+    {
+        Enabled = on;
+        if (on)
+        {
+            File.Delete(OffMarker);
+            return;
+        }
+        Directory.CreateDirectory(SnapshotService.DataDir);
+        File.WriteAllText(OffMarker, "");
+    }
 }

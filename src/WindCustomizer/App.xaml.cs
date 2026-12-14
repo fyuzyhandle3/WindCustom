@@ -39,13 +39,11 @@ public partial class App : Application
         // Из песочницы реальные настройки не видны — не запоминаем их как «исходные».
         if (!RunningInSandbox)
         {
-            bool firstRun = SnapshotService.IsFirstRun;
             try { SnapshotService.EnsureOriginal(); }
             catch { /* без резервной копии работаем дальше, кнопка отката просто будет недоступна */ }
 
-            // На новом компьютере автозапуск включён по умолчанию, дальше решает переключатель на главной.
-            // Если уже включён — переписываем путь: exe могли переместить.
-            try { if (firstRun || AutostartService.Enabled) AutostartService.Enabled = true; }
+            // Автозапуск включён по умолчанию, пока его не выключили переключателем на главной.
+            try { AutostartService.EnsureDefault(); }
             catch { /* без автозапуска приложение всё равно работает */ }
 
             SessionEnding += (_, _) => SaveLastLook();
